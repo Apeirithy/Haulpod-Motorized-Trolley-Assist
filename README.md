@@ -75,7 +75,7 @@ Built around a **775 12V 110 RPM planetary gear DC motor**, a **BTS7960 43 A H-b
 
 ```text
 Haulpod-Motorized-Trolley-Assist/
-├── Assets/                          # README banner, system/wiring diagrams, and prototype photos
+├── Assets/                          # Wiring diagrams, and prototype photos
 ├── Docs/                            # Showcase presentation, Engineering Corner datasheet, and BOM
 ├── Firmware_src/
 │   ├── Haulpod_DrivePod/            # Drive Pod ESP32 firmware (ESP-NOW RX, soft-start PWM, fail-safe)
@@ -91,7 +91,7 @@ Haulpod-Motorized-Trolley-Assist/
 
 ## Team & Course Info
 
-- **Course:** LA40 — Odd Semester 2026–2027 (Supervisor: John Reigton Hartono)
+- **Course:** System & Project Engineering — LA40 — Odd Semester 2026–2027 (Supervisor: John Reigton Hartono)
 - **Authors:**
   - Nicholas Laurensius Halim (`2802428072`)
   - Henry Ersinalsal Ginting (`2802459645`)
