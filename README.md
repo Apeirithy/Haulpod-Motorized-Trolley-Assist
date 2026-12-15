@@ -1,5 +1,3 @@
-<img src="Assets/HaulPod_Logo.png" alt="HAULPOD Logo" align="right" width="170">
-
 # HaulPod: Modular Drive Pod for Power-Assisted Trolleys
 
 **HaulPod** is a low-cost, non-destructive, clamp-on electric drive module that converts standard manual folding platform trolleys into power-assisted carts—without drilling, welding, or permanent frame modifications.
