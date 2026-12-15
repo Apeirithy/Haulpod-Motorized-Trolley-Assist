@@ -1,3 +1,9 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Assets/haulpod_logo_white.png">
+  <source media="(prefers-color-scheme: light)" srcset="Assets/haulpod_logo_black.png">
+  <img alt="HAULPOD Logo" src="Assets/HaulPod_Logo.png" width="260">
+</picture>
+
 # HaulPod: Modular Drive Pod for Power-Assisted Trolleys
 
 **HaulPod** is a low-cost, non-destructive, clamp-on electric drive module that converts standard manual folding platform trolleys into power-assisted carts—without drilling, welding, or permanent frame modifications.
@@ -85,7 +91,7 @@ Built around a **775 12V 110 RPM planetary gear DC motor**, a **BTS7960 43 A H-b
 
 ## Exhibition Poster
 
-![HAULPOD Exhibition Poster](Assets/HaulPod_Poster.pdf)
+![HAULPOD Exhibition Poster](Assets/HaulPod_poster.png)
 
 ---
 
@@ -93,7 +99,8 @@ Built around a **775 12V 110 RPM planetary gear DC motor**, a **BTS7960 43 A H-b
 
 ```text
 Haulpod-Motorized-Trolley-Assist/
-├── Assets/                          # Showcase poster, wiring diagrams, and prototype photos
+├── Assets/                          # Logo, showcase poster, wiring diagrams, and prototype photos
+│   ├── haulpod_logo.png
 │   └── haulpod_poster.jpg
 ├── Docs/                            # Showcase presentation, Engineering Corner datasheet, and BOM
 ├── Firmware_src/
@@ -119,6 +126,6 @@ Haulpod-Motorized-Trolley-Assist/
 - **Course:** System & Project Engineering — `LA40` — Odd Semester 2026–2027
 - **Supervisor:** John Reigton Hartono
 - **Authors:**
-  - **Nicholas Laurensius Halim** (`2802428072`) 
-  - **Henry Ersinalsal Ginting** (`2802459645`) 
-  - **Michael Awada** (`2802459613`) 
+  - **Nicholas Laurensius Halim** (`2802428072`) — System Architecture, 3D CAD Design, PCB Schematics & Layout, Load Validation
+  - **Henry Ersinalsal Ginting** (`2802459645`) — 3D Printing, Mechanical Assembly, Firmware & Telemetry
+  - **Michael Awada** (`2802459613`) — 3D Printing, Electrical Wiring, Firmware & Telemetry
