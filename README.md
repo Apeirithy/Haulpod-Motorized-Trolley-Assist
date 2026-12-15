@@ -74,14 +74,17 @@ Built around a **775 12V 110 RPM planetary gear DC motor**, a **BTS7960 43 A H-b
 ## Repository Structure
 
 ```text
-HaulPod/
-├── firmware/
-│   ├── drive_pod/          # ESP32 #2 master firmware (ESP-NOW RX, soft-start PWM, ACS712/V-div sensing, fail-safe)
-│   └── remote_handle/      # ESP32 #1 remote firmware (joystick input, ESP-NOW TX, 1.3" OLED telemetry UI)
-├── hardware/
-│   ├── schematics/         # Wiring diagrams & custom PCB files (EasyEDA)
-│   └── cad/                # 3D-printed STL/STEP files (C-clamps, Drive Pod enclosure, Remote Handle, motor mount)
-└── docs/                   # Engineering proposal, showcase poster, and test logs
+Haulpod-Motorized-Trolley-Assist/
+├── Assets/                          # README banner, system/wiring diagrams, and prototype photos
+├── Docs/                            # Showcase presentation, Engineering Corner datasheet, and BOM
+├── Firmware_src/
+│   ├── Haulpod_DrivePod/            # Drive Pod ESP32 firmware (ESP-NOW RX, soft-start PWM, fail-safe)
+│   └── Haulpod_RemoteHandle/        # Remote Handle ESP32 firmware (joystick, ESP-NOW TX, OLED UI)
+├── Hardware_Design/
+│   ├── PCB_Schematics_EasyEDA/      # Custom PCB schematics & layout files (EasyEDA)
+│   └── 3D_Printed_Enclosures_STL/   # 3D-printed STL files (C-clamps, enclosures, motor mount)
+├── .gitignore
+└── README.md
 ```
 
 ---
