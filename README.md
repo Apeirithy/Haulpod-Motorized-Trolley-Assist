@@ -91,7 +91,7 @@ Built around a **775 12V 110 RPM planetary gear DC motor**, a **BTS7960 43 A H-b
 
 ## Exhibition Poster
 
-![HAULPOD Exhibition Poster](Assets/HaulPod_poster.png)
+![HAULPOD Exhibition Poster](Assets/HaulPod_Poster.png)
 
 ---
 
