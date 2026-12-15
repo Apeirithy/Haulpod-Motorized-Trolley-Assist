@@ -1,7 +1,5 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Assets/haulpod_logo_white.png">
-  <source media="(prefers-color-scheme: light)" srcset="Assets/haulpod_logo_black.png">
-  <img alt="HAULPOD Logo" src="Assets/HaulPod_Logo.png" width="260">
+  <img src="Assets/HaulPod_Logo.png" alt="HAULPOD Logo" width="260">
 </picture>
 
 # HaulPod: Modular Drive Pod for Power-Assisted Trolleys
