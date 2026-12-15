@@ -46,7 +46,7 @@ Built around a **775 12V 110 RPM planetary gear DC motor**, a **BTS7960 43 A H-b
 | **Motor & Driver** | **775 DC Motor (12V, 110 RPM, Planetary Gearbox)**, BTS7960 43 A H-bridge motor driver |
 | **Sensors & Input** | 2-axis analog joystick with integrated mode push-button, ACS712 20 A Hall-effect current sensor, DC voltage divider module |
 | **User Interface** | 1.3-inch I2C OLED display (integrated into Remote Handle) |
-| **Main Power (Drive Pod)** | 3S5P 18650 Li-ion pack (10 Ah; 11.1 V nominal / 12.6 V full) with 3S 20 A BMS, KCD4 main rocker switch (16 A / 30 A), 15 A automotive blade fuse, 5 V step-down buck converter |
+| **Main Power (Drive Pod)** | 3S6P 18650 Li-ion pack (12 Ah; 11.1 V nominal / 12.6 V full) with 3S 20 A BMS, KCD4 main rocker switch (16 A / 30 A), 15 A automotive blade fuse, 5 V step-down buck converter |
 | **Remote Power** | Dedicated 3.7 V 18650 Li-ion cell + MT3608 5 V step-up boost converter |
 | **Mechanical & Frame** | 4-inch fixed rubber drive wheel with custom hub, Aluminum Extrusion 2020 frame, 4 × 3D-printed C-clamps (M8×50 bolts & swivel pads), 4 × L-brackets, 4 × M8×100 threaded guide rods, 4 × 60 mm vertical die springs, 3D-printed Drive Pod & L-shaped Remote Handle enclosures |
 
@@ -55,7 +55,7 @@ Built around a **775 12V 110 RPM planetary gear DC motor**, a **BTS7960 43 A H-b
 ## Mechanical & Control Design Highlights
 
 - **Center Fifth-Wheel Geometry:** Positioning the 4-inch drive wheel near the longitudinal center under the trolley deck aligns it close to the trolley's natural turning pivot, minimizing lateral tire scrubbing during turns.
-- **Planetary Gearbox Torque Matching:** Pairing the high-output **775 12V DC motor** with a **110 RPM planetary gearbox** provides high starting torque to overcome rolling resistance under 50–80 kg loads while matching a natural walking speed of ~2 km/h (`0.55–0.60 m/s`).
+- **Planetary Gearbox Torque Matching:** Pairing the high-output **775 12V DC motor** with a **110 RPM planetary gearbox** provides high starting torque to overcome rolling resistance under 80–150 kg loads while matching a natural walking speed of ~2 km/h (`0.55–0.60 m/s`).
 - **Inrush Current Limiting:** Instant full-duty switching on a high-torque 775 DC motor can spike current beyond the 15 A fuse or trip the 20 A BMS. The firmware ramps PWM duty cycle smoothly from `0%` to target speed over 1–2 seconds on every start and acceleration step.
 
 ---
