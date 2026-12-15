@@ -1,6 +1,4 @@
-<picture>
-  <img src="Assets/HaulPod_Logo.png" alt="HAULPOD Logo" width="260">
-</picture>
+<img src="Assets/HaulPod_Logo.png" alt="HAULPOD Logo" align="right" width="170">
 
 # HaulPod: Modular Drive Pod for Power-Assisted Trolleys
 
