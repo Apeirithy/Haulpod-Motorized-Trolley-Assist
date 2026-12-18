@@ -137,4 +137,71 @@ An earlier firmware build capped duty cycle at `60%` even at full joystick defle
 | Pod PWM Limit | Payload | Timed Runs | Avg Time (`s`) | Avg Speed (`km/h`) |
 | :--- | :---: | :---: | :---: | :---: |
 | **60%** *(legacy build)* | `80 kg` | 1 | `21.50 s` | `1.005 km/h` (`0.28 m/s`) |
-| **100%** *(current v1)* | `80 kg` | 3 | `12.54 s` | `1.729 km/h` (`0
+| **100%** *(current v1)* | `80 kg` | 3 | `12.54 s` | `1.729 km/h` (`0.48 m/s`) |
+
+*(Battery state and track variation between sessions may also contribute to the measured difference.)*
+
+---
+
+## Known Limitations & v2/v3 Roadmap
+
+### Known v1 Limitations & Exhibition Findings (Dec 10–11, 2026)
+
+- **No Active Braking:** When the remote disconnects or powers off, drive torque cuts out via the `300 ms` Pod timer, but momentum causes the trolley to coast. Stopping time and distance have not yet been measured.
+- **`R-11` · Wireless Pairing & Security (Partial):** Remote uses a fixed destination `RECEIVER_MAC`, and the Pod records the last valid sender MAC (forcing neutral re-confirmation if the sender changes). However, v1 does **not** lock a Pod to a single paired remote, lacks ESP-NOW encryption, and lacks anti-replay protection.
+- **`R-12` · Protruding Aluminum Rails (Open):** The `60 cm` Alu 2020 profiles protrude slightly past the trolley deck edges with exposed corners. v2 requires cutting bars to trolley width, adding end caps, and chamfering edges.
+- **`R-13` · Remote Ergonomics (Open):** Judges and visitors flagged the L-shaped remote housing as uncomfortable for one-handed grip. A redesigned enclosure (`94 × 95 × 110 mm` CAD) with `n ≥ 5` user testing is planned.
+- **Unverified Surface & Hardware Limits:** Testing on rough concrete/asphalt, die-spring preload force, BTS7960 thermal rise, sensor `MAPE` (`R-06`), overcurrent trip (`R-09`), and low-voltage cutoff (`R-14`) remain pending.
+- **Remote Cell Brownout:** A depleted `3.7 V` remote cell caused a display reboot after extended testing (independent of the main `3S6P` Drive Pod pack).
+
+### Planned Roadmap *(Design Targets)*
+
+| Version | Target Payload | Key Upgrades |
+| :--- | :--- | :--- |
+| **v2 Standard** | **`150 kg`** *(flat)* | `6S 22.2 V` pack, `~190 rpm` output, `≥ 8 N·m` peak torque, wheel-release (freewheel) lever, two-way MAC lock + encrypted ESP-NOW (`R-11`), trimmed rails + end caps (`R-12`), ergonomic remote (`R-13`) |
+| **v3 Heavy-Duty** | **`300 kg`** | `≥ 14 N·m` peak torque, active brake, metal mounting clamps (`3%` slope requires `~254 W` wheel power per team model) |
+
+---
+
+## Exhibition Poster
+
+![HAULPOD Exhibition Poster](Assets/HaulPod_Poster.png)
+
+---
+
+## Repository Structure
+
+```text
+Haulpod-Motorized-Trolley-Assist/
+├── Assets/                          # Logo, showcase poster, wiring diagrams, and prototype photos
+│   ├── haulpod_logo.png
+│   └── HaulPod_Poster.png
+├── Docs/                            # Defense presentation, datasheet, BOM, and test logs
+├── Firmware_src/
+│   ├── Haulpod_DrivePod/            # Drive Pod ESP32 firmware (ESP-NOW RX, PWM ramp, fail-safe, Web UI)
+│   └── Haulpod_RemoteHandle/        # Remote Handle ESP32 firmware (joystick, ESP-NOW TX, OLED UI)
+├── Hardware_Design/
+│   ├── PCB_Schematics_EasyEDA/      # Custom PCB schematics & layout files (EasyEDA)
+│   └── 3D_Printed_Enclosures_STL/   # 3D-printed STL files (C-clamps, enclosures, motor mount)
+├── .gitignore
+└── README.md
+```
+
+### Quick Firmware Setup
+
+1. Open `Firmware_src/Haulpod_DrivePod` and `Firmware_src/Haulpod_RemoteHandle` in **PlatformIO** or **Arduino IDE** (ESP32 board package).
+2. Read the Drive Pod ESP32 MAC address and set `RECEIVER_MAC` in the Remote Handle sketch so commands route to the intended unit. *(Note: in v1, the Pod remembers the last valid sender MAC and requests neutral confirmation on sender change; strict two-way MAC locking, encryption, and anti-replay are scheduled for v2 under `R-11`.)*
+3. Confirm `MAX_PWM_PERCENT` (`100` for current v1 tests), `ACS712` zero-current offset, and voltage divider calibration constants before running under load.
+4. Connect to the local Wi-Fi AP `"HAULPOD"` (password set in Drive Pod firmware) to view read-only live telemetry and download CSV logs.
+
+---
+
+## Team & Course Information
+
+- **Team:** Group 5
+- **Course:** System & Project Engineering — `LA40` — Odd Semester 2026–2027
+- **Supervisor:** John Reigton Hartono
+- **Authors:**
+  - **Nicholas Laurensius Halim** (`2802428072`) — System Architecture, Firmware & Telemetry, 3D CAD Design, PCB Schematics & Layout, Electrical Wiring, Mechanical Assembly, Load Validation
+  - **Henry Ersinalsal Ginting** (`2802459645`) — PCB Schematics & Layout, Mechanical Assembly, Firmware & Telemetry, Load Validation
+  - **Michael Awada** (`2802459613`) — 3D Printing, Firmware & Telemetry
