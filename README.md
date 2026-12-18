@@ -120,6 +120,6 @@ Haulpod-Motorized-Trolley-Assist/
 - **Course:** System & Project Engineering — `LA40` — Odd Semester 2026–2027
 - **Supervisor:** John Reigton Hartono
 - **Authors:**
-  - **Nicholas Laurensius Halim** (`2802428072`) — System Architecture, 3D CAD Design, PCB Schematics & Layout, Load Validation
-  - **Henry Ersinalsal Ginting** (`2802459645`) — 3D Printing, Mechanical Assembly, Firmware & Telemetry
-  - **Michael Awada** (`2802459613`) — 3D Printing, Electrical Wiring, Firmware & Telemetry
+  - **Nicholas Laurensius Halim** (`2802428072`) — System Architecture, Firmware & Telemetry3D CAD Design, PCB Schematics & Layout, Electrical Wiring, Mechanical Assembly, Load Validation, 
+  - **Henry Ersinalsal Ginting** (`2802459645`) — PCB Schematics & Layout, Mechanical Assembly, Firmware & Telemetry
+  - **Michael Awada** (`2802459613`) — 3D Printing, Firmware & Telemetry
